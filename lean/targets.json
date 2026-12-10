@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111723-E0C4-HannaA363104BilateralQuarterShiftThetaModFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the generating series of OEIS A363104, specified by\n$$\n4=\\sum_{j\\in\\mathbb Z}(-1)^j x^j\\bigl(4A(x)+x^{j-1}\\bigr)^{j+1},\n$$\nwith the coefficientwise interpretation given below. Set $\\theta_3(x)=\\sum_{k\\in\\mathbb Z}x^{k^2}=1+2\\sum_{k\\ge 1}x^{k^2}$.\n\nHanna conjectured that $A(x)\\equiv\\theta_3(x)\\pmod 4$ coefficientwise. In terms of the integer coefficients, for every $n\\ge 0$,\n$$\n\\begin{aligned}\na(n)&\\equiv 2\\pmod 4 &&\\Longleftrightarrow n\\text{ is a nonzero square},\\\\\na(n)&\\equiv 0\\pmod 4 &&\\Longleftrightarrow n\\text{ is not a square}.\n\\end{aligned}\n$$",
+          "title": "Hanna’s modulo-4 theta conjecture for OEIS A363104",
+          "value": "The conjecture gives the complete reduction modulo four of a series specified by a nonlinear bilateral equation. For positive degrees the residue depends only on whether the degree is a square."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ 为 OEIS A363104 的生成级数，由下式给出。\n$$\n4=\\sum_{j\\in\\mathbb Z}(-1)^j x^j\\bigl(4A(x)+x^{j-1}\\bigr)^{j+1}.\n$$\n等式按下文约定逐系数理解。令 $\\theta_3(x)=\\sum_{k\\in\\mathbb Z}x^{k^2}=1+2\\sum_{k\\ge 1}x^{k^2}$。\n\nHanna 猜想 $A(x)\\equiv\\theta_3(x)\\pmod 4$ 逐系数成立。用整数系数表述，则对每个 $n\\ge 0$ 都有\n$$\n\\begin{aligned}\na(n)&\\equiv 2\\pmod 4 &&\\Longleftrightarrow n\\text{ 是非零平方数},\\\\\na(n)&\\equiv 0\\pmod 4 &&\\Longleftrightarrow n\\text{ 不是平方数}.\n\\end{aligned}\n$$",
+          "title": "Hanna 关于 OEIS A363104 的模 4 theta 级数猜想",
+          "value": "这一猜想给出由非线性双边等式定义的级数在模 4 下的完整化简。各正次数系数模 4 的余数只取决于该次数是否为平方数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A363104, the sole conjecture in COMMENTS, beginning “Conjecture: g.f. A(x) == theta_3(x) (mod 4)”. NAME and FORMULA (1) give the defining equation.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A363104. TrureTuring proves the series congruence in mod_four_identity and the positive-index equivalences in hanna_conjecture. Its generating_unique and a_zero connect those results to any normalized solution of the defining equation and to index zero.",
+        "revision": "04b1c16c086e493e76ac67ad33794eeb61b6c40e",
+        "sha256": "86026a0d0cf58d8236c5c83d117a5aa896f8e08d9829927f05675d4da0182411"
+      },
+      "state": "preparing",
+      "target_digest": "2c86195cb2d025244bcf90ead98aa7c46a59f04bca3bc34863a6bcb76c359009"
+    }
+  }
 }
