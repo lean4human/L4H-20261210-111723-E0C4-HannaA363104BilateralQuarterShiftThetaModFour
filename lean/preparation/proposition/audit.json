@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The expansion starts with degree zero. The integer j in the defining sum is a separate index.",
+      "clause": "integer-series",
+      "conclusion": "Every such series must satisfy the mapped equality and both universal coefficient characterizations.",
+      "definitions": "The displayed ordinary generating series identifies a(n) with the coefficient of degree n of A.",
+      "dependencies": "Mathlib PowerSeries over the integers supplies the series and its coefficient and constant-coefficient maps.",
+      "hypotheses": "The outer binder is followed by the constant term condition and by the defining equation at each natural degree.",
+      "nonvacuity": "The upstream generating_equation exhibits an integer series satisfying both antecedents at every degree.",
+      "quantifiers": "The outer binder ranges over every integer power series A. Its degree index is a natural number.",
+      "scope_and_credit": "OEIS FORMULA line 241 and OFFSET line 184 specify the coefficient indexing of Hanna’s series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the zero-degree window only the term 4A contributes a constant, so the equation itself gives 4a(0) = 4.",
+      "clause": "constant-one",
+      "conclusion": "Normalization is an antecedent of both the series congruence and the coefficient conditions.",
+      "definitions": "The coefficient a(0) is the constantCoeff of the integer power series A.",
+      "dependencies": "The zero coefficient and constant coefficient agree for Mathlib formal power series.",
+      "hypotheses": "The source example begins with one and the Lean proposition explicitly takes constantCoeff A = 1.",
+      "nonvacuity": "The first conjunct of generating_equation supplies normalization for the canonical series.",
+      "quantifiers": "The constant term condition belongs to every power series quantified by the target.",
+      "scope_and_credit": "OEIS EXAMPLE line 279 provides Hanna’s normalization. The pinned a_zero is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent j + 1 is zero at j = −1, and the signed factor there is −x⁻¹.",
+      "clause": "laurent-cancellation",
+      "conclusion": "The Lean branches assign the combined contribution as 4A to zero and the zero series to minus one.",
+      "definitions": "The source summands there are 4A(x) + x⁻¹ and −x⁻¹, leaving 4A(x) after their singular monomials cancel.",
+      "dependencies": "The remaining terms in these two branches use the addition and multiplication of integer power series.",
+      "hypotheses": "Cancellation takes place before taking coefficients of the resulting formal power series.",
+      "nonvacuity": "The cancellation holds for every integer power series A, including the series that satisfies the equation.",
+      "quantifiers": "This simplification handles the two integer indices j = 0 and j = −1 of the bilateral equation.",
+      "scope_and_credit": "This is the formal coefficientwise interpretation of Hanna’s FORMULA (1), archived at line 243.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 1 and j = −2 the assigned m is zero in each tail, and the least possible order is one.",
+      "clause": "bilateral-branches",
+      "conclusion": "The reindexed power series terms in the Lean definitions match the four README branches after cancellation.",
+      "definitions": "For j = m + 1 the positive branch is direct substitution. For j = −m − 2 the sign is (−1)^(m+2) and exponents are m²+3m+1, m+3 and m+1.",
+      "dependencies": "PowerSeries.invOfUnit at the unit 1 gives the inverse used in the negative branch.",
+      "hypotheses": "In the negative tail factor x^(j−1) from the original parenthesis. Its residual factor 1+4Ax^(1−j) has unit constant term.",
+      "nonvacuity": "Every negative-tail denominator has constant term one for any A. Its power and inverse are defined over the integers.",
+      "quantifiers": "The piecewise definition partitions all integer indices. The two infinite tails both reindex to m in the naturals.",
+      "scope_and_credit": "Hanna supplies FORMULA (1). The Laurent-to-power-series reindexing is explained in the frozen README and the TrureTuring dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For j greater than N the order is at least j. For j less than −N−2 set m = −j−2 > N and use order at least m+1.",
+      "clause": "all-degree-finite-window",
+      "conclusion": "The finite window implements Hanna’s defining equation degree by degree after the two Laurent monomials cancel.",
+      "definitions": "The coefficient of the constant series 4 equals the degree-N coefficient of the sum over Finset.Icc (−N−2) N.",
+      "dependencies": "The coefficient and inclusive integer interval come from Mathlib. The fixed upstream support lemma gives the outside-window bound.",
+      "hypotheses": "This equality at every N is the second antecedent of the target, together with the explicit constant term condition.",
+      "nonvacuity": "The pinned generating_equation proves all these equalities for the canonical series and generating_unique characterizes it.",
+      "quantifiers": "For each N in the natural numbers the same coefficient equality holds with j ranging over an inclusive integer interval.",
+      "scope_and_credit": "This obligation interprets FORMULA (1), line 243, as the frozen README’s coefficientwise equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero test comes before IsSquare so that the zero square contributes one instead of two.",
+      "clause": "theta-definition",
+      "conclusion": "The coefficient constructor yields one at zero, two at positive squares, and zero at all nonsquares.",
+      "definitions": "The zero root contributes once, and the two roots k and −k contribute twice at each positive square degree.",
+      "dependencies": "Mathlib provides IsSquare and PowerSeries.mk. The pinned theta_expansion uses the corresponding upstream coefficient rule.",
+      "hypotheses": "This theta series is defined independently of the antecedents imposed on the input A.",
+      "nonvacuity": "PowerSeries.mk produces an integer series with this coefficient at every natural index.",
+      "quantifiers": "The theta sum ranges over integer k, and the coefficient definition ranges over natural degrees n.",
+      "scope_and_credit": "Hanna names theta_3 in COMMENTS. The standard unsigned theta expansion is set out explicitly in the frozen README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This series equality includes the zeroth coefficient, whose value is one on each side modulo four.",
+      "clause": "series-mod-four",
+      "conclusion": "The first conjunct is equality of A and theta_3 after mapping both to the same ring of power series modulo four.",
+      "definitions": "Mapping along the integer cast to ZMod 4 reduces each coefficient, so equality means coefficientwise congruence.",
+      "dependencies": "The target uses the Mathlib coefficient map. The cited solution uses TrureTuring mod_four_identity plus the theta coefficient match.",
+      "hypotheses": "The input series satisfies constantCoeff A = 1 and the coefficientwise bilateral defining equation at all degrees.",
+      "nonvacuity": "The fixed generating_equation exhibits a series and generating_unique identifies every eligible input with it.",
+      "quantifiers": "The mapped equality is required for each integer power series satisfying both antecedents.",
+      "scope_and_credit": "The generating-series clause precedes the semicolon in Hanna’s COMMENT. The fixed proof is TrureTuring’s mod_four_identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the coefficient has remainder one and the nonzero-square condition is false. At positive indices the nonzero condition is automatic.",
+      "clause": "residue-two",
+      "conclusion": "Both directions are preserved between a(n) having remainder two and n being a nonzero square.",
+      "definitions": "A nonzero square is expressed as IsSquare n together with n ≠ 0. The coefficient remainder is taken over the integers modulo four.",
+      "dependencies": "The fixed solution uses hanna_conjecture at positive indices and a_zero at zero, after identifying A with the canonical series.",
+      "hypotheses": "The power series is the normalized solution of the defining equation, and the index is any natural number.",
+      "nonvacuity": "The canonical series satisfies the antecedents, and ordinary squares such as one are included in the quantified domain.",
+      "quantifiers": "The first biconditional is stated at every natural index, including zero, for every A satisfying the hypotheses.",
+      "scope_and_credit": "This is the first explicit coefficient biconditional in Hanna’s COMMENT. TrureTuring supplies the fixed positive-index theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is square and a(0) has remainder one, so both sides are false there. Each positive nonsquare is in scope.",
+      "clause": "residue-zero",
+      "conclusion": "Both directions are preserved between a(n) having remainder zero and n being a nonsquare.",
+      "definitions": "Nonsquare is the negation of IsSquare n, and the left side is the integer remainder modulo four being zero.",
+      "dependencies": "The fixed solution uses the second conjunct of hanna_conjecture for positive indices and a_zero for index zero.",
+      "hypotheses": "The target uses the same normalized solution of the defining equation and the same natural degree domain.",
+      "nonvacuity": "The canonical series satisfies the antecedents and nonsquare natural numbers such as two are in the domain.",
+      "quantifiers": "The second biconditional is stated at every natural index, including zero, for every A satisfying the hypotheses.",
+      "scope_and_credit": "This is the second explicit coefficient biconditional in Hanna’s COMMENT and is retained in the same frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "213a80d65faaca5a753a6387dac9861307a78eee5633cb2836d357d9bec01659",
+  "repository": "lean4human/L4H-20261210-111723-E0C4-HannaA363104BilateralQuarterShiftThetaModFour",
+  "reviewer_operation": "site-review-_jzTNfIIqgGt4F3HEoB3T46mbT8h4CXsGfnC0RgEMlk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A363104 NAME and FORMULA (1) specify the bilateral equation, OFFSET starts indexing at zero, and EXAMPLE gives constant coefficient one. The sole COMMENTS paragraph states the series congruence and both coefficient biconditionals. The frozen README and Target.lean cover these obligations with integer coefficients, the justified finite window, and explicit handling of zero. FORMULA (2)–(10) are alternate descriptions and the CROSSREFS point to separate entries.",
+  "source_digest": "86026a0d0cf58d8236c5c83d117a5aa896f8e08d9829927f05675d4da0182411",
+  "target_id": "proposition"
+}

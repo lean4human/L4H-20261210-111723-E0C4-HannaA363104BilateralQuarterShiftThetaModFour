@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the generating series of OEIS A363104, specified by",
+      "id": "integer-series",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, constantCoeff A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series has $a(0)=1$. In the bilateral expression the Laurent monomials $x^{-1}$ and $-x^{-1}$ from $j=0$ and $j=-1$ cancel. After cancellation, use the following formal power series terms.",
+      "id": "constant-one",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, constantCoeff A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series has $a(0)=1$. In the bilateral expression the Laurent monomials $x^{-1}$ and $-x^{-1}$ from $j=0$ and $j=-1$ cancel. After cancellation, use the following formal power series terms.",
+      "id": "laurent-cancellation",
+      "lean_fragment": "/-- The terms at indices zero and minus one are combined after Laurent cancellation. -/\nnoncomputable def A363104.bilateralTerm (A : PowerSeries ℤ) (n : ℤ) : PowerSeries ℤ :=\n  if n = 0 then 4 * A else if n = -1 then 0 else\n    if 0 < n then A363104.positiveTerm A (n.toNat - 1)\n    else A363104.negativeTerm A (-n - 2).toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_j(A)=\n\\begin{cases}\n4A(x) & j=0,\\\\\n0 & j=-1,\\\\\n(-1)^j x^j\\bigl(4A(x)+x^{j-1}\\bigr)^{j+1} & j\\ge 1,\\\\\n\\dfrac{(-1)^j x^{j^2+j-1}}{\\bigl(1+4A(x)x^{1-j}\\bigr)^{-j-1}} & j\\le -2 .\n\\end{cases}",
+      "id": "bilateral-branches",
+      "lean_fragment": "noncomputable def A363104.positiveTerm (A : PowerSeries ℤ) (m : ℕ) : PowerSeries ℤ :=\n  (-1) ^ (m + 1) * X ^ (m + 1) * (4 * A + X ^ m) ^ (m + 2)\n\nnoncomputable def A363104.reciprocal (A : PowerSeries ℤ) (m : ℕ) : PowerSeries ℤ :=\n  invOfUnit (1 + 4 * A * X ^ (m + 3)) 1\n\nnoncomputable def A363104.negativeTerm (A : PowerSeries ℤ) (m : ℕ) : PowerSeries ℤ :=\n  (-1) ^ (m + 2) * X ^ (m ^ 2 + 3 * m + 1) * A363104.reciprocal A m ^ (m + 1)\n\n/-- The terms at indices zero and minus one are combined after Laurent cancellation. -/\nnoncomputable def A363104.bilateralTerm (A : PowerSeries ℤ) (n : ℤ) : PowerSeries ℤ :=\n  if n = 0 then 4 * A else if n = -1 then 0 else\n    if 0 < n then A363104.positiveTerm A (n.toNat - 1)\n    else A363104.negativeTerm A (-n - 2).toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The last denominator has constant term $1$, so its inverse is taken in $\\mathbb Z[[x]]$. For each degree $N\\ge 0$ the defining equation requires $[x^N]4=[x^N]\\sum_{j=-N-2}^{N} B_j(A)$, since terms outside this window have zero coefficient in that degree. The index $0$ is a square, and its coefficient is $1$ modulo $4$.",
+      "id": "all-degree-finite-window",
+      "lean_fragment": "    (∀ N : ℕ, coeff N (4 : PowerSeries ℤ) =\n      coeff N (∑ n ∈ Finset.Icc (-(N : ℤ) - 2) N, A363104.bilateralTerm A n)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with the coefficientwise interpretation given below. Set $\\theta_3(x)=\\sum_{k\\in\\mathbb Z}x^{k^2}=1+2\\sum_{k\\ge 1}x^{k^2}$.",
+      "id": "theta-definition",
+      "lean_fragment": "/-- The series with coefficient one at zero and coefficient two at positive squares. -/\nnoncomputable def A363104.theta : PowerSeries ℤ := by\n  classical\n  exact PowerSeries.mk fun n => if n = 0 then 1 else if IsSquare n then 2 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that $A(x)\\equiv\\theta_3(x)\\pmod 4$ coefficientwise. In terms of the integer coefficients, for every $n\\ge 0$,",
+      "id": "series-mod-four",
+      "lean_fragment": "    (A.map (Int.castRingHom (ZMod 4)) = A363104.theta.map (Int.castRingHom (ZMod 4))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)&\\equiv 2\\pmod 4 &&\\Longleftrightarrow n\\text{ is a nonzero square},\\\\",
+      "id": "residue-two",
+      "lean_fragment": "    (∀ n : ℕ, (coeff n A % 4 = 2 ↔ IsSquare n ∧ n ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)&\\equiv 0\\pmod 4 &&\\Longleftrightarrow n\\text{ is not a square}.",
+      "id": "residue-zero",
+      "lean_fragment": "      (coeff n A % 4 = 0 ↔ ¬ IsSquare n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-04b1c16c086e493e76ac67ad33794eeb61b6c40e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition specifies the equation at every natural degree with an exact finite coefficient window and states the series congruence and both coefficient biconditionals, including degree zero.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A363104, dated May 21, 2023. The pinned TrureTuring declarations give the canonical series, its uniqueness and the modular results used by the proposed proof.",
+      "motivation": "The equation defines its generating series implicitly by a bilateral sum. The conjecture identifies its complete coefficientwise reduction modulo four from the square support of theta_3.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the generating series of OEIS A363104, specified by\n$$\n4=\\sum_{j\\in\\mathbb Z}(-1)^j x^j\\bigl(4A(x)+x^{j-1}\\bigr)^{j+1},\n$$\nwith the coefficientwise interpretation given below. Set $\\theta_3(x)=\\sum_{k\\in\\mathbb Z}x^{k^2}=1+2\\sum_{k\\ge 1}x^{k^2}$.\n\nHanna conjectured that $A(x)\\equiv\\theta_3(x)\\pmod 4$ coefficientwise. In terms of the integer coefficients, for every $n\\ge 0$,\n$$\n\\begin{aligned}\na(n)&\\equiv 2\\pmod 4 &&\\Longleftrightarrow n\\text{ is a nonzero square},\\\\\na(n)&\\equiv 0\\pmod 4 &&\\Longleftrightarrow n\\text{ is not a square}.\n\\end{aligned}\n$$",
+      "title": "Hanna’s modulo-4 theta conjecture for OEIS A363104"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用含端点的有限区间表达每个自然次数的定义等式，并陈述逐系数同余和两个系数充要条件，涵盖零次项。",
+      "credit": "Paul D. Hanna 在署于 2023 年 5 月 21 日的 OEIS A363104 中提出该猜想。拟提交的证明引用固定版本的 TrureTuring 声明，涵盖归一化解的存在与唯一性、模四同余及系数结论。",
+      "motivation": "这一双边等式隐式确定生成级数。猜想利用 theta_3 的平方数支撑确定该级数在模四下的全部系数。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ 为 OEIS A363104 的生成级数，由下式给出。\n$$\n4=\\sum_{j\\in\\mathbb Z}(-1)^j x^j\\bigl(4A(x)+x^{j-1}\\bigr)^{j+1}.\n$$\n等式按下文约定逐系数理解。令 $\\theta_3(x)=\\sum_{k\\in\\mathbb Z}x^{k^2}=1+2\\sum_{k\\ge 1}x^{k^2}$。\n\nHanna 猜想 $A(x)\\equiv\\theta_3(x)\\pmod 4$ 逐系数成立。用整数系数表述，则对每个 $n\\ge 0$ 都有\n$$\n\\begin{aligned}\na(n)&\\equiv 2\\pmod 4 &&\\Longleftrightarrow n\\text{ 是非零平方数},\\\\\na(n)&\\equiv 0\\pmod 4 &&\\Longleftrightarrow n\\text{ 不是平方数}.\n\\end{aligned}\n$$",
+      "title": "Hanna 关于 OEIS A363104 的模 4 theta 级数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111723-E0C4-HannaA363104BilateralQuarterShiftThetaModFour",
+  "review_scope": {
+    "boundary_cases": "The terms at j = 0 and j = −1 cancel their Laurent parts. The degree-zero window is [−2,0]. Zero is square and its coefficient has remainder one.",
+    "correspondence": {
+      "conclusion": "The mapped integer power series agree in coefficients modulo four. For every natural degree the residue-two and residue-zero biconditionals have the stated square and nonsquare conditions.",
+      "correspondence": "The README definitions match the four Lean cases, the finite-window coefficient hypothesis, the coefficient map into ZMod 4 and both directions of each residue condition.",
+      "definitions": "The formal power series uses integer coefficients. The bilateral terms are reindexed after Laurent cancellation, and the unsigned theta series uses the multiplicities of integer square roots.",
+      "hypotheses": "The input series has constant coefficient one and satisfies the coefficient of the defining equation at every natural degree in the indicated inclusive window.",
+      "reviewer": "site-review-_jzTNfIIqgGt4F3HEoB3T46mbT8h4CXsGfnC0RgEMlk",
+      "scope": "The frozen target represents all clauses of the single OEIS conjecture under its coefficientwise formal interpretation. FORMULA (2)–(10) and the cross-referenced sequences provide context for the same entry.",
+      "source_statement": "OEIS A363104 COMMENTS contains one conjecture with a generating-series congruence followed by two coefficient biconditionals. NAME and FORMULA (1) specify the defining equation."
+    },
+    "dependencies": "Target.lean imports Mathlib. The prepared solution also imports the pinned TrureTuring bilateral module and uses the theta coefficient rule from its imported theta module.",
+    "domains": "The series coefficients belong to the integers. Degrees and coefficient indices are natural numbers, the bilateral index is integral, and the mapped series has coefficients in ZMod 4.",
+    "nonvacuity": "The pinned lemma generating_equation exhibits a normalized integral formal series that satisfies the equation at every degree. The corresponding generating_unique identifies any such input.",
+    "preparer": "site-publication-04b1c16c086e493e76ac67ad33794eeb61b6c40e",
+    "reviewer": "site-review-_jzTNfIIqgGt4F3HEoB3T46mbT8h4CXsGfnC0RgEMlk",
+    "source_sha256": "86026a0d0cf58d8236c5c83d117a5aa896f8e08d9829927f05675d4da0182411",
+    "target_digest": "2c86195cb2d025244bcf90ead98aa7c46a59f04bca3bc34863a6bcb76c359009"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A363104, the sole conjecture in COMMENTS, beginning “Conjecture: g.f. A(x) == theta_3(x) (mod 4)”. NAME and FORMULA (1) give the defining equation.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A363104. TrureTuring proves the series congruence in mod_four_identity and the positive-index equivalences in hanna_conjecture. Its generating_unique and a_zero connect those results to any normalized solution of the defining equation and to index zero.",
+    "revision": "04b1c16c086e493e76ac67ad33794eeb61b6c40e",
+    "sha256": "86026a0d0cf58d8236c5c83d117a5aa896f8e08d9829927f05675d4da0182411"
+  },
+  "source_digest": "86026a0d0cf58d8236c5c83d117a5aa896f8e08d9829927f05675d4da0182411",
+  "sources": {
+    "README.md": {
+      "sha256": "86026a0d0cf58d8236c5c83d117a5aa896f8e08d9829927f05675d4da0182411"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nnoncomputable def A363104.positiveTerm (A : PowerSeries ℤ) (m : ℕ) : PowerSeries ℤ :=\n  (-1) ^ (m + 1) * X ^ (m + 1) * (4 * A + X ^ m) ^ (m + 2)\n\nnoncomputable def A363104.reciprocal (A : PowerSeries ℤ) (m : ℕ) : PowerSeries ℤ :=\n  invOfUnit (1 + 4 * A * X ^ (m + 3)) 1\n\nnoncomputable def A363104.negativeTerm (A : PowerSeries ℤ) (m : ℕ) : PowerSeries ℤ :=\n  (-1) ^ (m + 2) * X ^ (m ^ 2 + 3 * m + 1) * A363104.reciprocal A m ^ (m + 1)\n\n/-- The terms at indices zero and minus one are combined after Laurent cancellation. -/\nnoncomputable def A363104.bilateralTerm (A : PowerSeries ℤ) (n : ℤ) : PowerSeries ℤ :=\n  if n = 0 then 4 * A else if n = -1 then 0 else\n    if 0 < n then A363104.positiveTerm A (n.toNat - 1)\n    else A363104.negativeTerm A (-n - 2).toNat\n\n/-- The series with coefficient one at zero and coefficient two at positive squares. -/\nnoncomputable def A363104.theta : PowerSeries ℤ := by\n  classical\n  exact PowerSeries.mk fun n => if n = 0 then 1 else if IsSquare n then 2 else 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, constantCoeff A = 1 →\n    (∀ N : ℕ, coeff N (4 : PowerSeries ℤ) =\n      coeff N (∑ n ∈ Finset.Icc (-(N : ℤ) - 2) N, A363104.bilateralTerm A n)) →\n    (A.map (Int.castRingHom (ZMod 4)) = A363104.theta.map (Int.castRingHom (ZMod 4))) ∧\n    (∀ n : ℕ, (coeff n A % 4 = 2 ↔ IsSquare n ∧ n ≠ 0) ∧\n      (coeff n A % 4 = 0 ↔ ¬ IsSquare n))\n",
+    "state": "preparing",
+    "target_digest": "2c86195cb2d025244bcf90ead98aa7c46a59f04bca3bc34863a6bcb76c359009"
+  },
+  "target_id": "proposition"
+}

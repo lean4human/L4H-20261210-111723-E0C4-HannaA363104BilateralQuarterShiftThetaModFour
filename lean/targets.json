@@ -24,6 +24,30 @@
           "value": "这一猜想给出由非线性双边等式定义的级数在模 4 下的完整化简。各正次数系数模 4 的余数只取决于该次数是否为平方数。"
         }
       },
+      "review": {
+        "boundary_cases": "The terms at j = 0 and j = −1 cancel their Laurent parts. The degree-zero window is [−2,0]. Zero is square and its coefficient has remainder one.",
+        "correspondence": {
+          "conclusion": "The mapped integer power series agree in coefficients modulo four. For every natural degree the residue-two and residue-zero biconditionals have the stated square and nonsquare conditions.",
+          "correspondence": "The README definitions match the four Lean cases, the finite-window coefficient hypothesis, the coefficient map into ZMod 4 and both directions of each residue condition.",
+          "definitions": "The formal power series uses integer coefficients. The bilateral terms are reindexed after Laurent cancellation, and the unsigned theta series uses the multiplicities of integer square roots.",
+          "hypotheses": "The input series has constant coefficient one and satisfies the coefficient of the defining equation at every natural degree in the indicated inclusive window.",
+          "reviewer": "site-review-_jzTNfIIqgGt4F3HEoB3T46mbT8h4CXsGfnC0RgEMlk",
+          "scope": "The frozen target represents all clauses of the single OEIS conjecture under its coefficientwise formal interpretation. FORMULA (2)–(10) and the cross-referenced sequences provide context for the same entry.",
+          "source_statement": "OEIS A363104 COMMENTS contains one conjecture with a generating-series congruence followed by two coefficient biconditionals. NAME and FORMULA (1) specify the defining equation."
+        },
+        "dependencies": "Target.lean imports Mathlib. The prepared solution also imports the pinned TrureTuring bilateral module and uses the theta coefficient rule from its imported theta module.",
+        "domains": "The series coefficients belong to the integers. Degrees and coefficient indices are natural numbers, the bilateral index is integral, and the mapped series has coefficients in ZMod 4.",
+        "evidence": {
+          "audit_sha256": "070b11ea02af33ff09e5a303adaed38e5b0400fd12fc3818e8c88154fb9c3cee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "213a80d65faaca5a753a6387dac9861307a78eee5633cb2836d357d9bec01659"
+        },
+        "nonvacuity": "The pinned lemma generating_equation exhibits a normalized integral formal series that satisfies the equation at every degree. The corresponding generating_unique identifies any such input.",
+        "preparer": "site-publication-04b1c16c086e493e76ac67ad33794eeb61b6c40e",
+        "reviewer": "site-review-_jzTNfIIqgGt4F3HEoB3T46mbT8h4CXsGfnC0RgEMlk",
+        "source_sha256": "86026a0d0cf58d8236c5c83d117a5aa896f8e08d9829927f05675d4da0182411",
+        "target_digest": "2c86195cb2d025244bcf90ead98aa7c46a59f04bca3bc34863a6bcb76c359009"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "04b1c16c086e493e76ac67ad33794eeb61b6c40e",
         "sha256": "86026a0d0cf58d8236c5c83d117a5aa896f8e08d9829927f05675d4da0182411"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2c86195cb2d025244bcf90ead98aa7c46a59f04bca3bc34863a6bcb76c359009"
     }
   }
